@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SportsAI 周报｜2026-03-21 ~ 2026-03-27</title>
+  <style>
+    :root {
+      --bg: #f5f1e8;
+      --panel: #fffdf8;
+      --text: #1f1a13;
+      --muted: #75685a;
+      --accent: #a44a1f;
+      --border: #e7dac8;
+      --chip: #efe2ce;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Source Han Serif SC", "Noto Serif SC", "PingFang SC", serif;
+      background:
+        radial-gradient(circle at top left, rgba(223,193,146,0.28), transparent 35%),
+        linear-gradient(180deg, #f7f2ea 0%, #f0eadf 100%);
+      color: var(--text);
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 24px;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      align-self: start;
+      background: rgba(255, 253, 248, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      backdrop-filter: blur(8px);
+    }
+    .filter-group + .filter-group { margin-top: 18px; }
+    .filter-label {
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font: inherit;
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+    .hero, .section, .subsection {
+      background: rgba(255, 253, 248, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.05;
+    }
+    .overview {
+      color: var(--muted);
+      margin: 10px 0 0;
+      font-size: 16px;
+    }
+    .opening {
+      margin-top: 16px;
+      font-size: 18px;
+      line-height: 1.75;
+    }
+    .summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .summary-item {
+      background: var(--chip);
+      border-radius: 16px;
+      padding: 12px 14px;
+      min-width: 120px;
+    }
+    .summary-item strong {
+      display: block;
+      font-size: 24px;
+    }
+    .chips, .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chips { margin-top: 16px; }
+    .chip, .badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--chip);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      color: var(--text);
+    }
+    .content {
+      display: grid;
+      gap: 20px;
+    }
+    .section h2, .subsection h3 {
+      margin: 0 0 16px;
+      font-size: 24px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+    }
+    .card.compact {
+      background: #fffaf3;
+    }
+    .card h3 {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.4;
+    }
+    .title-en {
+      margin: -4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      font-style: italic;
+      line-height: 1.5;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .highlight, .reason, .summary {
+      margin: 0;
+      line-height: 1.7;
+    }
+    .link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .empty {
+      color: var(--muted);
+      margin: 0;
+    }
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    
+    <aside class="sidebar">
+      <div class="filter-group">
+        <div class="filter-label">发表类型</div>
+        <div class="filter-row">
+          <button class="filter-btn active" data-group="pub" data-value="all">All</button>
+          <button class="filter-btn" data-group="pub" data-value="journal">期刊论文</button>
+          <button class="filter-btn" data-group="pub" data-value="conference">会议论文</button>
+          <button class="filter-btn" data-group="pub" data-value="arxiv">预印本</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-label">内容属性</div>
+        <div class="filter-row">
+          <button class="filter-btn active" data-group="topic" data-value="all">All</button>
+          <button class="filter-btn" data-group="topic" data-value="direct-sport">Direct Sport</button>
+          <button class="filter-btn" data-group="topic" data-value="transferable">Transferable</button>
+          <button class="filter-btn" data-group="topic" data-value="human-motion">Human Motion</button>
+        </div>
+      </div>
+    </aside>
+    
+    <main class="content">
+      <section class="hero">
+        <h1>SportsAI 周报｜2026-03-21 ~ 2026-03-27</h1>
+        <p class="overview">本周值得优先关注的研究主要集中在运动员监测与传感，其中已发表论文 5 篇，预印本 0 篇。</p>
+        <p class="opening">最值得盯住的是，多模态、训练反馈正从“看动作”走向“懂训练”和“防伤病”。《用于个性化运动训练与损伤预防的神经影像驱动推荐系统》和《基于Transformer多模态深度学习的个性化运动分析与健康相关活动识别》分别把个体差异建模和训练反馈往前推了一步。这几篇研究各自补上了训练闭环中的一个环节，但还没有谁真正把训练反馈、伤病预防和个体差异串成一套稳定系统。我判断，下一阶段真正拉开差距的，不是单点模型更复杂，而是谁先把这几个环节闭环起来。</p>
+        <div class="summary">
+          <div class="summary-item"><strong>5</strong>重点论文</div>
+          <div class="summary-item"><strong>10</strong>继续观察</div>
+          <div class="summary-item"><strong>5</strong>已发表</div>
+          <div class="summary-item"><strong>0</strong>预印本</div>
+        </div>
+        <div class="chips"><span class="chip">多模态</span><span class="chip">训练反馈</span></div>
+      </section>
+      <section class="section">
+        <h2>本周精选（5篇）</h2>
+        <div class="grid">
+    <article class="card" data-card data-pub="journal" data-topic="direct-sport">
+      <div class="badge-row"><span class="badge">期刊论文</span><span class="badge">Direct Sport</span><span class="badge">训练反馈</span><span class="badge">多模态</span></div>
+      <h3>用于个性化运动训练与损伤预防的神经影像驱动推荐系统</h3>
+      <p class="title-en">Neuroimaging-driven recommendation systems for personalized sports training and injury prevention</p>
+      <div class="meta">Scientific Reports · 2026-03-24</div>
+      <p class="highlight">提出 NeuroAthleteNet 模型，通过时空神经特征提取与图连接分析，将神经生理标记与运动表现指标进行映射，显著提升预测准确性。</p>
+      <p class="reason">为运动员和教练员提供了一种基于神经科学证据的、可量化的个性化训练与损伤预防方案。</p>
+      <a class="link" href="https://doi.org/10.1038/s41598-026-39956-9" target="_blank" rel="noreferrer">查看原文</a>
+    </article>
+    
+    <article class="card" data-card data-pub="journal" data-topic="direct-sport">
+      <div class="badge-row"><span class="badge">期刊论文</span><span class="badge">Direct Sport</span><span class="badge">动作识别</span><span class="badge">多模态</span></div>
+      <h3>基于Transformer多模态深度学习的个性化运动分析与健康相关活动识别</h3>
+      <p class="title-en">TRANSFORMER FOR INDIVIDUALIZED SPORTS MOTION ANALYSIS AND HEALTH-RELATED ACTIVITY RECOGNITION BASED ON MULTIMODAL DEEP LEARNING METHOD</p>
+      <div class="meta">Journal of Mechanics in Medicine and Biology · 2026-03-25</div>
+      <p class="highlight">提出结合跨模态注意力蒸馏与ViT-BiLSTM的多模态模型，在UCI-HAR数据集上实现95.4%的活动识别准确率。</p>
+      <p class="reason">为运动健康评估者提供了一种能融合多源信息、提升个性化评估准确性与稳定性的实时分析方法。</p>
+      <a class="link" href="https://doi.org/10.1142/s0219519426400373" target="_blank" rel="noreferrer">查看原文</a>
+    </article>
+    
+    <article class="card" data-card data-pub="journal" data-topic="direct-sport">
+      <div class="badge-row"><span class="badge">期刊论文</span><span class="badge">Direct Sport</span><span class="badge">伤病风险</span><span class="badge">可穿戴多传感</span></div>
+      <h3>可穿戴传感器大数据分析揭示职业网球运动员的时空损伤模式</h3>
+      <p class="title-en">Wearable sensor big data analysis reveals spatiotemporal injury patterns in professional tennis players</p>
+      <div class="meta">Scientific Reports · 2026-03-24</div>
+      <p class="highlight">该研究通过LSTM、聚类和Transformer等机器学习算法分析可穿戴设备数据，揭示了职业网球运动员损伤的时空分布模式，预测准确率达91.5%。</p>
+      <p class="reason">为职业网球教练和运动医学专家提供了基于数据的智能损伤预防和训练优化方案。</p>
+      <a class="link" href="https://doi.org/10.1038/s41598-026-44199-9" target="_blank" rel="noreferrer">查看原文</a>
+    </article>
+    
+    <article class="card" data-card data-pub="journal" data-topic="direct-sport">
+      <div class="badge-row"><span class="badge">期刊论文</span><span class="badge">Direct Sport</span><span class="badge">战术分析</span><span class="badge">表格数据</span></div>
+      <h3>职业女子篮球竞技表现与商业盈利能力的协同优化</h3>
+      <p class="title-en">Synergistic Optimization of Competitive Performance and Commercial Profitability in Professional Women&#x27;s Basketball</p>
+      <div class="meta">Mathematical Modeling and Algorithm Application · 2026-03-23</div>
+      <p class="highlight">该研究构建了一个集成多模型动态决策系统，使用BP神经网络预测收入和NSGA-II算法进行多目标优化，为康涅狄格太阳队提供了在工资帽约束下平衡竞技表现与商业利润的帕累托最优运营方案。</p>
+      <p class="reason">为职业体育俱乐部的管理者提供了数据驱动的定量决策工具，以优化资源配置并协同提升竞技成绩与商业回报。</p>
+      <a class="link" href="https://doi.org/10.54097/hk102787" target="_blank" rel="noreferrer">查看原文</a>
+    </article>
+    
+    <article class="card" data-card data-pub="journal" data-topic="direct-sport">
+      <div class="badge-row"><span class="badge">综述</span><span class="badge">Direct Sport</span><span class="badge">训练反馈</span><span class="badge">多模态</span></div>
+      <h3>人工智能工具在评估体能和运动表现中的二次数据分析</h3>
+      <p class="title-en">Artificial Intelligence Tools in Evaluating Physical Fitness and Sports Performance:A Secondary Data Analysis</p>
+      <div class="meta">International Journal of Creative and Open Research in Engineering and Management · 2026-03-23</div>
+      <p class="highlight">综述了2015-2025年间基于机器学习、计算机视觉和可穿戴传感器的AI工具在运动员体能评估、实时监测和损伤预测方面的应用与挑战。</p>
+      <p class="reason">为教练和运动科学家提供了AI在体能评估和训练优化方面的系统性应用概览与未来方向。</p>
+      <a class="link" href="https://doi.org/10.55041/ijcope.v2i3.118" target="_blank" rel="noreferrer">查看原文</a>
+    </article>
+    </div>
+      </section>
+      
+      <section class="section">
+        <h2>继续观察</h2>
+        <div class="grid">
+        <article class="card compact" data-card data-pub="journal" data-topic="direct-sport">
+          <div class="badge-row"><span class="badge">综述</span><span class="badge">Direct Sport</span><span class="badge">运动营养</span></div>
+          <h3>食品科学创新在运动营养中的应用：从实验室研究到耐力运动实践</h3>
+          <p class="title-en">Applications of food science innovations in sports nutrition: from laboratory research to endurance sports practice</p>
+          <div class="meta">Frontiers in Nutrition · 2026-03-23</div>
+          <p class="summary">暂未获取到该论文摘要。</p>
+          <p class="reason">暂未列入主榜：AI方法证据不足；核心贡献更偏食品科学/运动营养</p>
+          <a class="link" href="https://doi.org/10.3389/fnut.2026.1784740" target="_blank" rel="noreferrer">查看原文</a>
+        </article>
+        
+        <article class="card compact" data-card data-pub="journal" data-topic="direct-sport">
+          <div class="badge-row"><span class="badge">期刊论文</span><span class="badge">Direct Sport</span><span class="badge">伤病风险</span><span class="badge">表格数据</span></div>
+          <h3>100名青少年网球运动员的损伤风险及其与生物成熟度的关系：一项15年回顾性分析</h3>
+          <p class="title-en">Injury risk and its relationship with biological maturation among 100 junior tennis athletes: a 15-year retrospective analysis</p>
+          <div class="meta">British Journal of Sports Medicine · 2026-03-25</div>
+          <p class="summary">该研究回顾分析了某网球学院100名青少年运动员在2006至2021年间15个赛季的伤病数据，并依据生长高峰年龄将成熟过程划分为5个阶段。结果显示共记录256次损伤，男运动员的伤病发生率和负担在生长高峰前后最高，女运动员则在生长高峰后更高，说明青少年网球伤病风险与生物成熟阶段及性别有关。</p>
+          <p class="reason">暂未列入主榜：AI方法证据不足；综合价值评级偏低</p>
+          <a class="link" href="https://doi.org/10.1136/bjsports-2025-110713" target="_blank" rel="noreferrer">查看原文</a>
+        </article>
+        
+        <article class="card compact" data-card data-pub="journal" data-topic="direct-sport">
+          <div class="badge-row"><span class="badge">期刊论文</span><span class="badge">Direct Sport</span><span class="badge">训练反馈</span></div>
+          <h3>未经训练、抗阻训练和有氧训练年轻个体间临界扭矩的差异</h3>
+          <p class="title-en">Differences in Critical Torque Among Untrained, Resistance-Trained, and Aerobic-Trained Young Individuals</p>
+          <div class="meta">Journal of Strength &amp;amp; Conditioning Research · 2026-03-26</div>
+          <p class="summary">该研究比较了38名青年人中未训练组、有氧训练组和抗阻训练组的临界力矩差异，受试者包括17名未训练者、9名有氧训练者和12名抗阻训练者，并完成5分钟最大收缩测试。结果显示，抗阻训练组最大力量高于另外两组；有氧训练组的绝对临界力矩高于未训练组，按最大自主收缩归一化后也高于抗阻组和未训练组，说明训练类型会影响临界力矩评估。</p>
+          <p class="reason">暂未列入主榜：AI方法证据不足；综合价值评级偏低</p>
+          <a class="link" href="https://doi.org/10.1519/jsc.0000000000005383" target="_blank" rel="noreferrer">查看原文</a>
+        </article>
+        
+        <article class="card compact" data-card data-pub="journal" data-topic="direct-sport">
+          <div class="badge-row"><span class="badge">期刊论文</span><span class="badge">Direct Sport</span><span class="badge">战术分析</span><span class="badge">动作捕捉</span></div>
+          <h3>击剑中目标距离与动作类型对下肢运动学的交互影响</h3>
+          <p class="title-en">Interaction of target distance and movement type on lower limb kinematics in fencing</p>
+          <div class="meta">Frontiers in Sports and Active Living · 2026-03-23</div>
+          <p class="summary">研究招募12名熟练男子花剑运动员，在短、正常、长三种目标距离以及两种动作方式下完成刺击，并用500 Hz三维动作捕捉测量双腿髋、膝、踝关节角度和身体重心速度。结果显示，目标距离越远，重心水平峰值速度越高；带前进的刺击速度始终高于不带前进的刺击，且后腿关节运动幅度也更大，说明击剑进攻动作效果受目标距离与动作方式共同影响。</p>
+          <p class="reason">暂未列入主榜：AI方法证据不足；综合价值评级偏低</p>
+          <a class="link" href="https://doi.org/10.3389/fspor.2026.1756804" target="_blank" rel="noreferrer">查看原文</a>
+        </article>
+        
+        <article class="card compact" data-card data-pub="journal" data-topic="transferable">
+          <div class="badge-row"><span class="badge">期刊论文</span><span class="badge">Human Motion</span><span class="badge">动作识别</span><span class="badge">多模态</span></div>
+          <h3>用于精确人类活动识别的决策增强型分层特征融合</h3>
+          <p class="title-en">Decision-enhanced Hierarchical Feature Fusion for Accurate Human Activity Recognition</p>
+          <div class="meta">International Journal of Intelligent Engineering and Systems · 2026-03-23</div>
+          <p class="summary">该研究提出用于人体活动识别的四级框架，将多种可穿戴和环境传感器的原始信号逐步转换为最终识别结果，并在融合过程中学习各传感器的贡献及其相互关系，同时对最终决策进行不确定性校准。该方法在PAMAP2、OPPORTUNITY和MHEALTH数据集上分别达到97.6%、95.5%和96.5%的准确率，对应F1值为96.7%、93.2%和95.2%，表明其在不同传感器场景和复杂活动模式下具有稳定表现。</p>
+          <p class="reason">暂未列入主榜：综合价值评级偏低；核心贡献并不针对体育领域本身</p>
+          <a class="link" href="https://doi.org/10.22266/ijies2026.0430.29" target="_blank" rel="noreferrer">查看原文</a>
+        </article>
+        
+        <article class="card compact" data-card data-pub="journal" data-topic="all">
+          <div class="badge-row"><span class="badge">期刊论文</span><span class="badge">Off Topic</span></div>
+          <h3>轻度和中高强度体力活动对全因死亡风险的剂量反应关系：一项因果推断分析</h3>
+          <p class="title-en">Dose-response interplay between light and moderate-to-vigorous physical activity on all-cause mortality risk: a causal inference analysis</p>
+          <div class="meta">British Journal of Sports Medicine · 2026-03-23</div>
+          <p class="summary">该研究基于英国生物样本库71,715名参与者的加速度计活动数据和死亡登记数据，采用因果推断方法评估轻体力活动在不同中高强度体力活动水平下与全因死亡风险的剂量关系。结果显示，轻体力活动与死亡风险之间存在非线性关系，且其作用会随中高强度活动增加而减弱；在所考察范围内，轻体力活动的较优水平约为195至225分钟/天，提示其可作为中高强度活动的补充。</p>
+          <p class="reason">暂未列入主榜：综合价值评级偏低；核心贡献并不针对体育领域本身；体育场景不够直接</p>
+          <a class="link" href="https://doi.org/10.1136/bjsports-2025-110782" target="_blank" rel="noreferrer">查看原文</a>
+        </article>
+        
+        <article class="card compact" data-card data-pub="journal" data-topic="direct-sport">
+          <div class="badge-row"><span class="badge">期刊论文</span><span class="badge">Direct Sport</span><span class="badge">训练反馈</span></div>
+          <h3>移动应用辅助训练对运动员投掷项目身体技能发展的影响</h3>
+          <p class="title-en">Mobile application–assisted exercises in athletes’ physical skills development</p>
+          <div class="meta">Health, sport, rehabilitation · 2026-03-22</div>
+          <p class="summary">该研究以菲律宾西米沙鄢地区教育部门10名九年级男子投掷运动员为对象，对照组进行常规训练，实验组使用手机健身应用辅助训练，并用官方体能测试评估身体素质。结果显示，两组训练后整体运动技能和最远投掷距离差异不显著，但应用辅助训练在力量、爆发力、耐力、速度、协调性和柔韧性等方面提升更明显，说明其可用于改善投掷项目相关身体能力。</p>
+          <p class="reason">暂未列入主榜：AI方法证据不足；综合价值评级偏低</p>
+          <a class="link" href="https://doi.org/10.58962/hsr.381" target="_blank" rel="noreferrer">查看原文</a>
+        </article>
+        
+        <article class="card compact" data-card data-pub="arxiv" data-topic="all">
+          <div class="badge-row"><span class="badge">预印本</span><span class="badge">Off Topic</span><span class="badge">战术分析</span><span class="badge">文本</span></div>
+          <h3>内部模式：面向大规模高效文本到SQL的两阶段微调方法</h3>
+          <p class="title-en">Schema on the Inside: A Two-Phase Fine-Tuning Method for High-Efficiency Text-to-SQL at Scale</p>
+          <div class="meta">arXiv 预印本 · 2026-03-25</div>
+          <p class="summary">该研究面向大规模文本转SQL应用，提出一种两阶段监督微调方法，使一款自托管80亿参数模型能够内化完整数据库结构，从而将输入长度从约1.7万token降到100以下，并避免外部API调用。该系统在CriQ板球统计问答场景中取得98.4%的执行成功率和92.5%的语义准确率，高于基于Gemini Flash 2.0的提示工程基线，表明该方法可用于低延迟、低成本的生产部署。</p>
+          <p class="reason">暂未列入主榜：综合价值评级偏低；核心贡献并不针对体育领域本身；体育场景不够直接；预印本未通过强相关复核</p>
+          <a class="link" href="http://arxiv.org/abs/2603.24023v1" target="_blank" rel="noreferrer">查看原文</a>
+        </article>
+        
+        <article class="card compact" data-card data-pub="arxiv" data-topic="all">
+          <div class="badge-row"><span class="badge">预印本</span><span class="badge">Off Topic</span><span class="badge">运动预测</span><span class="badge">IMU</span></div>
+          <h3>ParlayMarket：用于 Parlay 式联合合约的自动化做市</h3>
+          <p class="title-en">ParlayMarket: Automated Market Making for Parlay-style Joint Contracts</p>
+          <div class="meta">arXiv 预印本 · 2026-03-23</div>
+          <p class="summary">该研究提出ParlayMarket，这是一种支持串关式联合合约的自动做市机制，可在统一流动性池中对基础市场及其组合进行一致定价。理论分析表明，在重复交易下系统会收敛到唯一稳定点，参数误差、定价误差和做市商损失均保持可控，且串关交易能改善联合结果依赖关系的识别；模拟实验和历史Kalshi串关数据回放也支持这一结论。</p>
+          <p class="reason">暂未列入主榜：综合价值评级偏低；核心贡献并不针对体育领域本身；体育场景不够直接；预印本未通过强相关复核</p>
+          <a class="link" href="http://arxiv.org/abs/2603.22596v1" target="_blank" rel="noreferrer">查看原文</a>
+        </article>
+        
+        <article class="card compact" data-card data-pub="arxiv" data-topic="all">
+          <div class="badge-row"><span class="badge">预印本</span><span class="badge">Off Topic</span><span class="badge">传感器验证</span><span class="badge">IMU</span></div>
+          <h3>与任务无关的外骨骼控制在髋关节高负荷任务中支持老年人的关节能量学</h3>
+          <p class="title-en">Task-Agnostic Exoskeleton Control Supports Elderly Joint Energetics during Hip-Intensive Tasks</p>
+          <div class="meta">arXiv 预印本 · 2026-03-23</div>
+          <p class="summary">该研究在8名老年人中测试了一种不依赖特定任务的髋关节外骨骼控制方法，覆盖平地行走、上坡、爬楼和坐站转换等高髋负荷活动。结果显示，外骨骼输出与人体髋关节功率变化高度一致，并使髋关节正功减少24.7%、下肢总正功减少9.3%，同时提高总髋峰值功率，说明其能够在多种任务中支持老年人的关节能量需求。</p>
+          <p class="reason">暂未列入主榜：AI方法证据不足；综合价值评级偏低；核心贡献并不针对体育领域本身；体育场景不够直接；预印本未通过强相关复核</p>
+          <a class="link" href="http://arxiv.org/abs/2603.22580v1" target="_blank" rel="noreferrer">查看原文</a>
+        </article>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    const active = { pub: 'all', topic: 'all' };
+    const applyFilters = () => {
+      document.querySelectorAll('[data-card]').forEach((card) => {
+        const pubMatch = active.pub === 'all' || card.dataset.pub === active.pub;
+        const topicMatch = active.topic === 'all' || card.dataset.topic === active.topic;
+        card.classList.toggle('hidden', !(pubMatch && topicMatch));
+      });
+      document.querySelectorAll('[data-group]').forEach((group) => {
+        group.classList.toggle('hidden', !group.querySelector('[data-card]:not(.hidden)'));
+      });
+    };
+    document.querySelectorAll('.filter-btn').forEach((button) => {
+      button.addEventListener('click', () => {
+        const group = button.dataset.group;
+        active[group] = button.dataset.value;
+        document.querySelectorAll(`.filter-btn[data-group="${group}"]`).forEach((item) => item.classList.remove('active'));
+        button.classList.add('active');
+        applyFilters();
+      });
+    });
+    applyFilters();
+  </script>
+</body>
+</html>
